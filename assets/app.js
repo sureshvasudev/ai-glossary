@@ -190,6 +190,10 @@
         <h1>${esc(t.term)}</h1>
         <div class="aka">${badge(t.level)} ${t.aka && t.aka.length ? ' Also known as: ' + t.aka.map(esc).join(', ') : ''}</div>
         <div class="one-liner">${esc(t.one_liner)}</div>
+        ${(() => { const d = dailyFor(t.id); if (!d) return '';
+          return `<a class="sim-banner" href="#/d/${esc(d.date)}">
+            ${d.thumb ? `<img src="${esc(d.thumb)}" alt="" loading="lazy">` : ''}
+            <span><b>🎬 Watch the illustration</b><br><small>${esc(d.caption || 'See this idea animated, step by step.')}</small></span></a>`; })()}
         ${facet('What it is', t.what)}
         ${facet('Why it matters', t.why)}
         ${facet('How it works', t.how)}
@@ -201,7 +205,6 @@
         </div>` : ''}
         ${facet('Example', t.example, 'example')}
         ${related.length ? `<div class="related"><b>Related:</b> ${related.map((r) => `<a href="#/t/${encodeURIComponent(r.id)}">${esc(r.term)}</a>`).join('')}</div>` : ''}
-        ${dailyFor(t.id) ? `<div class="related"><a class="sim-link" href="#/d/${esc(dailyFor(t.id).date)}">🎬 Watch the illustration for this term</a></div>` : ''}
         <div class="actions">
           <button id="copy-link" type="button">🔗 Copy link</button>
           <button id="copy-post" type="button">📋 Copy as LinkedIn post</button>
