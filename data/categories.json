@@ -1,0 +1,14 @@
+[
+  {"id": "ml-foundations", "order": 1, "name": "ML Foundations", "icon": "📐", "summary": "The core ideas of machine learning: learning from data, generalization, and the classic algorithms everything else builds on."},
+  {"id": "deep-learning", "order": 2, "name": "Deep Learning & Neural Nets", "icon": "🧠", "summary": "Neurons, layers, backpropagation and the network families (CNNs, RNNs) that made modern AI possible."},
+  {"id": "data", "order": 3, "name": "Data & Preprocessing", "icon": "🗂️", "summary": "How raw text, images and signals become training-ready data: labeling, tokenization, embeddings and synthetic data."},
+  {"id": "architecture", "order": 4, "name": "Model Architecture", "icon": "🏗️", "summary": "Transformers, attention, mixture-of-experts, diffusion and multimodal designs: the blueprints of today's models."},
+  {"id": "pretraining", "order": 5, "name": "Model Training (Pre-training)", "icon": "⚙️", "summary": "How foundation models are trained at scale: objectives, optimizers, compute, parallelism and scaling laws."},
+  {"id": "fine-tuning-alignment", "order": 6, "name": "Fine-tuning & Alignment", "icon": "🎯", "summary": "Adapting a base model to tasks and human values: SFT, LoRA, RLHF, DPO, distillation and more."},
+  {"id": "inference-deployment", "order": 7, "name": "Inference & Deployment", "icon": "🚀", "summary": "Running models fast and cheaply in production: decoding, quantization, KV cache, batching and serving."},
+  {"id": "prompting-context", "order": 8, "name": "Prompting & Context Engineering", "icon": "💬", "summary": "Getting the best out of a model through instructions, examples, reasoning techniques and well-managed context."},
+  {"id": "rag", "order": 9, "name": "Retrieval & Knowledge (RAG)", "icon": "📚", "summary": "Grounding models in external knowledge: embeddings search, vector databases, chunking, reranking and hybrid retrieval."},
+  {"id": "evaluation", "order": 10, "name": "Evaluation & Benchmarks", "icon": "📊", "summary": "Measuring what models can do: metrics, benchmarks, LLM-as-judge and production eval practices."},
+  {"id": "agentic-ai", "order": 11, "name": "Agentic AI", "icon": "🤖", "summary": "Models that plan, use tools and act over many steps: agents, function calling, MCP, memory, multi-agent systems and computer use."},
+  {"id": "safety-governance", "order": 12, "name": "Safety, Ethics & Governance", "icon": "🛡️", "summary": "Keeping AI reliable and beneficial: hallucination, jailbreaks, prompt injection, red-teaming, interpretability and regulation."}
+]

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Glossary: from Machine Learning to Agentic AI</title>
+  <meta name="description" content="A deep, plain-language AI glossary: every term explained with what, why, how, when, where, pros, cons and an example. From ML foundations to agentic AI.">
+  <meta property="og:title" content="AI Glossary: from Machine Learning to Agentic AI">
+  <meta property="og:description" content="Every AI term explained: what, why, how, when, where, pros, cons and a real example.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/">AI<span>Glossary</span></a>
+    <div class="search-wrap">
+      <input id="search" type="search" placeholder="Search terms, e.g. LoRA, attention, MCP…" autocomplete="off" aria-label="Search terms">
+    </div>
+    <div class="level-filter" role="group" aria-label="Filter by level">
+      <button data-level="all" class="active">All</button>
+      <button data-level="beginner">Beginner</button>
+      <button data-level="intermediate">Intermediate</button>
+      <button data-level="advanced">Advanced</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav id="sidebar" class="sidebar" aria-label="Categories"></nav>
+    <main id="main" class="main" tabindex="-1">
+      <p class="loading">Loading glossary…</p>
+    </main>
+  </div>
+
+  <footer class="footer">
+    Built as an open learning resource. Terms are stored as JSON in <code>data/terms/</code>: contributions welcome.
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
