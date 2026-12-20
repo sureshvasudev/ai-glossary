@@ -438,7 +438,7 @@
     "pros": ["Better generalisation", "L1 produces sparse, simpler models"],
     "cons": ["Adds a hyperparameter to tune", "Too much causes underfitting"],
     "example": "Adding weight decay of 0.01 while fine-tuning a model stops it from latching onto rare words in a small dataset.",
-    "related": ["overfitting", "dropout", "early-stopping", "adamw"],
+    "related": ["overfitting", "dropout", "early-stopping", "optimizer-adam"],
     "tags": ["technique"]
   },
   {
