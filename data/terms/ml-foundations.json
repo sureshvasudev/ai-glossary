@@ -47,7 +47,7 @@
     "pros": ["Clear objective and easy to measure", "Strong accuracy with enough labels", "Huge choice of mature algorithms"],
     "cons": ["Labelling is expensive and slow", "Only as good as the labels", "Struggles with situations absent from the training data"],
     "example": "A bank trains a model on past loan applications labelled 'repaid' or 'defaulted' to predict the default risk of new applicants.",
-    "related": ["classification", "regression", "unsupervised-learning", "labeling"],
+    "related": ["classification", "regression", "unsupervised-learning", "data-labeling"],
     "tags": ["learning-paradigm"]
   },
   {
@@ -251,7 +251,7 @@
     "pros": ["No training step", "Simple and intuitive"],
     "cons": ["Slow on large data without an index", "Struggles in very high dimensions"],
     "example": "A music app recommends songs whose audio embeddings are nearest to songs you already love.",
-    "related": ["approximate-nearest-neighbor", "embedding", "cosine-similarity", "vector-database"],
+    "related": ["approximate-nearest-neighbor", "embedding", "vector-similarity", "vector-database"],
     "tags": ["algorithm"]
   },
   {
@@ -336,7 +336,7 @@
     "pros": [],
     "cons": [],
     "example": "In a dataset of X-rays, each image's label says 'pneumonia' or 'normal', as confirmed by a radiologist.",
-    "related": ["labeling", "supervised-learning", "feature"],
+    "related": ["data-labeling", "supervised-learning", "feature"],
     "tags": ["basics", "data"]
   },
   {
@@ -455,7 +455,7 @@
     "pros": [],
     "cons": [],
     "example": "If a model predicts a house is worth ₹90 lakh and it sold for ₹100 lakh, squared error loss is (10)² = 100.",
-    "related": ["cross-entropy", "gradient-descent", "optimizer"],
+    "related": ["cross-entropy", "gradient-descent"],
     "tags": ["core-concept"]
   },
   {
@@ -472,7 +472,7 @@
     "pros": ["Scales to huge models and datasets", "Simple and general"],
     "cons": ["Sensitive to learning rate", "Can get stuck in poor regions or saddle points"],
     "example": "Imagine being blindfolded on a hillside: you feel the slope under your feet and take a small step downhill, again and again, until you reach the valley.",
-    "related": ["learning-rate", "backpropagation", "optimizer", "loss-function", "adam"],
+    "related": ["learning-rate", "backpropagation", "loss-function", "optimizer-adam"],
     "tags": ["optimization"]
   },
   {
