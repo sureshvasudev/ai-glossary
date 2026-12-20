@@ -24,6 +24,10 @@
       state.byId.set(t.id, t);
     }));
     state.daily = await fetch('daily/index.json').then((r) => (r.ok ? r.json() : [])).catch(() => []);
+    // Only publish illustrations whose date has arrived (viewer's local date).
+    const now = new Date();
+    const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    state.daily = state.daily.filter((d) => d.date <= today);
     state.daily.sort((a, b) => b.date.localeCompare(a.date));
     renderSidebar();
     route();
