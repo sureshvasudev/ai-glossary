@@ -1,0 +1,882 @@
+[
+ {
+  "day": 1,
+  "date": "2026-12-21",
+  "term_id": "attention",
+  "term": "Attention",
+  "category": "Model architecture",
+  "simulation": "Launch post: 'it' attends to 'animal', swap one word and it flips to 'street'"
+ },
+ {
+  "day": 2,
+  "date": "2026-12-22",
+  "term_id": "artificial-intelligence",
+  "term": "Artificial intelligence",
+  "category": "ML foundations",
+  "simulation": "Nested circles AI > ML > DL > GenAI fill in one by one"
+ },
+ {
+  "day": 3,
+  "date": "2026-12-23",
+  "term_id": "machine-learning",
+  "term": "Machine learning",
+  "category": "ML foundations",
+  "simulation": "Rules vs learned: a spam filter learns from labelled emails"
+ },
+ {
+  "day": 4,
+  "date": "2026-12-24",
+  "term_id": "supervised-learning",
+  "term": "Supervised learning",
+  "category": "ML foundations",
+  "simulation": "Points with labels; a boundary snaps into place as examples arrive"
+ },
+ {
+  "day": 5,
+  "date": "2026-12-25",
+  "term_id": "unsupervised-learning",
+  "term": "Unsupervised learning",
+  "category": "ML foundations",
+  "simulation": "Unlabelled dots drift into k-means clusters"
+ },
+ {
+  "day": 6,
+  "date": "2026-12-26",
+  "term_id": "reinforcement-learning",
+  "term": "Reinforcement learning",
+  "category": "ML foundations",
+  "simulation": "Agent in a grid world learns a path from rewards"
+ },
+ {
+  "day": 7,
+  "date": "2026-12-27",
+  "term_id": "feature",
+  "term": "Feature",
+  "category": "ML foundations",
+  "simulation": "A house turns into a row of numbers: size, rooms, age"
+ },
+ {
+  "day": 8,
+  "date": "2026-12-28",
+  "term_id": "training-and-test-split",
+  "term": "Train / test split",
+  "category": "ML foundations",
+  "simulation": "Dataset shuffles and splits 80/20; test set locked away"
+ },
+ {
+  "day": 9,
+  "date": "2026-12-29",
+  "term_id": "loss-function",
+  "term": "Loss function",
+  "category": "ML foundations",
+  "simulation": "Error bars between predictions and truth shrink as a line fits"
+ },
+ {
+  "day": 10,
+  "date": "2026-12-30",
+  "term_id": "gradient-descent",
+  "term": "Gradient descent",
+  "category": "ML foundations",
+  "simulation": "Ball rolls down a loss landscape; learning rate too big overshoots"
+ },
+ {
+  "day": 11,
+  "date": "2026-12-31",
+  "term_id": "overfitting",
+  "term": "Overfitting",
+  "category": "ML foundations",
+  "simulation": "Polynomial wiggles through every training point, fails on new ones"
+ },
+ {
+  "day": 12,
+  "date": "2027-01-01",
+  "term_id": "underfitting",
+  "term": "Underfitting",
+  "category": "ML foundations",
+  "simulation": "Straight line on curved data; both errors stay high"
+ },
+ {
+  "day": 13,
+  "date": "2027-01-02",
+  "term_id": "bias-variance-tradeoff",
+  "term": "Bias-variance tradeoff",
+  "category": "ML foundations",
+  "simulation": "Dartboard: tight but off-centre vs scattered around centre"
+ },
+ {
+  "day": 14,
+  "date": "2027-01-03",
+  "term_id": "regularization",
+  "term": "Regularization",
+  "category": "ML foundations",
+  "simulation": "Slider adds penalty; wiggly curve smooths out"
+ },
+ {
+  "day": 15,
+  "date": "2027-01-04",
+  "term_id": "cross-validation",
+  "term": "Cross-validation",
+  "category": "ML foundations",
+  "simulation": "5 folds rotate as the test set; scores averaged"
+ },
+ {
+  "day": 16,
+  "date": "2027-01-05",
+  "term_id": "precision-and-recall",
+  "term": "Precision and recall",
+  "category": "ML foundations",
+  "simulation": "Fishing net: catch more fish vs catch fewer boots"
+ },
+ {
+  "day": 17,
+  "date": "2027-01-06",
+  "term_id": "neural-network",
+  "term": "Neural network",
+  "category": "Deep learning",
+  "simulation": "Signals flow through layers of nodes to a prediction"
+ },
+ {
+  "day": 18,
+  "date": "2027-01-07",
+  "term_id": "neuron",
+  "term": "Neuron (perceptron)",
+  "category": "Deep learning",
+  "simulation": "Weighted inputs sum, pass a threshold, fire"
+ },
+ {
+  "day": 19,
+  "date": "2027-01-08",
+  "term_id": "activation-function",
+  "term": "Activation function",
+  "category": "Deep learning",
+  "simulation": "ReLU, sigmoid, GELU curves bend the same input"
+ },
+ {
+  "day": 20,
+  "date": "2027-01-09",
+  "term_id": "backpropagation",
+  "term": "Backpropagation",
+  "category": "Deep learning",
+  "simulation": "Error flows backwards; each weight gets its share of blame"
+ },
+ {
+  "day": 21,
+  "date": "2027-01-10",
+  "term_id": "epoch-and-batch",
+  "term": "Epoch, batch, iteration",
+  "category": "Deep learning",
+  "simulation": "Data deck dealt in mini-batches; counter ticks epochs"
+ },
+ {
+  "day": 22,
+  "date": "2027-01-11",
+  "term_id": "learning-rate",
+  "term": "Learning rate",
+  "category": "Deep learning",
+  "simulation": "Three runs side by side: too small, just right, too big"
+ },
+ {
+  "day": 23,
+  "date": "2027-01-12",
+  "term_id": "dropout",
+  "term": "Dropout",
+  "category": "Deep learning",
+  "simulation": "Random neurons switch off each step; network stays robust"
+ },
+ {
+  "day": 24,
+  "date": "2027-01-13",
+  "term_id": "convolutional-neural-network",
+  "term": "CNN",
+  "category": "Deep learning",
+  "simulation": "Filter slides over an image and lights up edges"
+ },
+ {
+  "day": 25,
+  "date": "2027-01-14",
+  "term_id": "recurrent-neural-network",
+  "term": "RNN",
+  "category": "Deep learning",
+  "simulation": "Words fed one at a time; memory fades over a long sentence"
+ },
+ {
+  "day": 26,
+  "date": "2027-01-15",
+  "term_id": "vanishing-gradient",
+  "term": "Vanishing gradient",
+  "category": "Deep learning",
+  "simulation": "Gradient signal shrinks layer by layer to nothing"
+ },
+ {
+  "day": 27,
+  "date": "2027-01-16",
+  "term_id": "dataset",
+  "term": "Dataset",
+  "category": "Data",
+  "simulation": "From raw web pages to a cleaned, deduplicated corpus"
+ },
+ {
+  "day": 28,
+  "date": "2027-01-17",
+  "term_id": "data-labeling",
+  "term": "Data labeling",
+  "category": "Data",
+  "simulation": "Annotators tag images; disagreements highlighted"
+ },
+ {
+  "day": 29,
+  "date": "2027-01-18",
+  "term_id": "data-augmentation",
+  "term": "Data augmentation",
+  "category": "Data",
+  "simulation": "One cat photo becomes ten: flips, crops, colour shifts"
+ },
+ {
+  "day": 30,
+  "date": "2027-01-19",
+  "term_id": "synthetic-data",
+  "term": "Synthetic data",
+  "category": "Data",
+  "simulation": "A model generates training examples for another model"
+ },
+ {
+  "day": 31,
+  "date": "2027-01-20",
+  "term_id": "tokenization",
+  "term": "Tokenization",
+  "category": "Data",
+  "simulation": "'unbelievable' splits into sub-word tokens with IDs"
+ },
+ {
+  "day": 32,
+  "date": "2027-01-21",
+  "term_id": "byte-pair-encoding",
+  "term": "Byte-pair encoding",
+  "category": "Data",
+  "simulation": "Most frequent pairs merge step by step into a vocabulary"
+ },
+ {
+  "day": 33,
+  "date": "2027-01-22",
+  "term_id": "embedding",
+  "term": "Embedding",
+  "category": "Data",
+  "simulation": "Words land in 2D space; king - man + woman = queen"
+ },
+ {
+  "day": 34,
+  "date": "2027-01-23",
+  "term_id": "vector-similarity",
+  "term": "Cosine similarity",
+  "category": "Data",
+  "simulation": "Angle between two arrows shrinks as meanings match"
+ },
+ {
+  "day": 35,
+  "date": "2027-01-24",
+  "term_id": "transformer",
+  "term": "Transformer",
+  "category": "Model architecture",
+  "simulation": "Token stream flows through stacked attention + MLP blocks"
+ },
+ {
+  "day": 36,
+  "date": "2027-01-25",
+  "term_id": "self-attention",
+  "term": "Self-attention (Q, K, V)",
+  "category": "Model architecture",
+  "simulation": "Every token builds Query, Key, Value; full matrix lights up"
+ },
+ {
+  "day": 37,
+  "date": "2027-01-26",
+  "term_id": "multi-head-attention",
+  "term": "Multi-head attention",
+  "category": "Model architecture",
+  "simulation": "Four heads each focus on grammar, coreference, position, topic"
+ },
+ {
+  "day": 38,
+  "date": "2027-01-27",
+  "term_id": "positional-encoding",
+  "term": "Positional encoding",
+  "category": "Model architecture",
+  "simulation": "'dog bites man' vs 'man bites dog' gets different position waves"
+ },
+ {
+  "day": 39,
+  "date": "2027-01-28",
+  "term_id": "encoder-decoder",
+  "term": "Encoder vs decoder",
+  "category": "Model architecture",
+  "simulation": "Translation: encoder reads all, decoder writes left to right"
+ },
+ {
+  "day": 40,
+  "date": "2027-01-29",
+  "term_id": "next-token-prediction",
+  "term": "Next-token prediction",
+  "category": "Model architecture",
+  "simulation": "Probability bars for the next word; one is sampled"
+ },
+ {
+  "day": 41,
+  "date": "2027-01-30",
+  "term_id": "large-language-model",
+  "term": "Large language model",
+  "category": "Model architecture",
+  "simulation": "Parameter count dial grows; abilities unlock"
+ },
+ {
+  "day": 42,
+  "date": "2027-01-31",
+  "term_id": "mixture-of-experts",
+  "term": "Mixture of experts",
+  "category": "Model architecture",
+  "simulation": "Router sends each token to 2 of 8 experts"
+ },
+ {
+  "day": 43,
+  "date": "2027-02-01",
+  "term_id": "diffusion-model",
+  "term": "Diffusion model",
+  "category": "Model architecture",
+  "simulation": "Noise gradually denoised into an image"
+ },
+ {
+  "day": 44,
+  "date": "2027-02-02",
+  "term_id": "multimodal-model",
+  "term": "Multimodal model",
+  "category": "Model architecture",
+  "simulation": "Image patches and text tokens share one sequence"
+ },
+ {
+  "day": 45,
+  "date": "2027-02-03",
+  "term_id": "state-space-model",
+  "term": "State space model",
+  "category": "Model architecture",
+  "simulation": "Fixed-size memory streams through a long sequence"
+ },
+ {
+  "day": 46,
+  "date": "2027-02-04",
+  "term_id": "pre-training",
+  "term": "Pre-training",
+  "category": "Model training",
+  "simulation": "Model reads trillions of tokens; loss curve falls"
+ },
+ {
+  "day": 47,
+  "date": "2027-02-05",
+  "term_id": "scaling-laws",
+  "term": "Scaling laws",
+  "category": "Model training",
+  "simulation": "Log-log plot: more compute, data, params = lower loss"
+ },
+ {
+  "day": 48,
+  "date": "2027-02-06",
+  "term_id": "compute-flops",
+  "term": "Compute (FLOPs)",
+  "category": "Model training",
+  "simulation": "GPU cluster counter; cost of a training run"
+ },
+ {
+  "day": 49,
+  "date": "2027-02-07",
+  "term_id": "optimizer-adam",
+  "term": "Optimizer (Adam)",
+  "category": "Model training",
+  "simulation": "SGD zigzags, Adam glides to the minimum"
+ },
+ {
+  "day": 50,
+  "date": "2027-02-08",
+  "term_id": "checkpoint",
+  "term": "Checkpoint",
+  "category": "Model training",
+  "simulation": "Training saves snapshots; crash resumes from the last one"
+ },
+ {
+  "day": 51,
+  "date": "2027-02-09",
+  "term_id": "distributed-training",
+  "term": "Distributed training",
+  "category": "Model training",
+  "simulation": "Model and data split across GPUs; gradients sync"
+ },
+ {
+  "day": 52,
+  "date": "2027-02-10",
+  "term_id": "mixed-precision",
+  "term": "Mixed precision",
+  "category": "Model training",
+  "simulation": "FP32 vs BF16 bits; memory halves"
+ },
+ {
+  "day": 53,
+  "date": "2027-02-11",
+  "term_id": "emergent-abilities",
+  "term": "Emergent abilities",
+  "category": "Model training",
+  "simulation": "Skill accuracy jumps once scale passes a threshold"
+ },
+ {
+  "day": 54,
+  "date": "2027-02-12",
+  "term_id": "fine-tuning",
+  "term": "Fine-tuning",
+  "category": "Fine-tuning & alignment",
+  "simulation": "General model nudged toward a specific task"
+ },
+ {
+  "day": 55,
+  "date": "2027-02-13",
+  "term_id": "supervised-fine-tuning",
+  "term": "Supervised fine-tuning (SFT)",
+  "category": "Fine-tuning & alignment",
+  "simulation": "Prompt/response pairs reshape the model's answers"
+ },
+ {
+  "day": 56,
+  "date": "2027-02-14",
+  "term_id": "instruction-tuning",
+  "term": "Instruction tuning",
+  "category": "Fine-tuning & alignment",
+  "simulation": "Base model rambles; tuned model follows the instruction"
+ },
+ {
+  "day": 57,
+  "date": "2027-02-15",
+  "term_id": "lora",
+  "term": "LoRA",
+  "category": "Fine-tuning & alignment",
+  "simulation": "Frozen big matrix + two thin trainable matrices"
+ },
+ {
+  "day": 58,
+  "date": "2027-02-16",
+  "term_id": "qlora",
+  "term": "QLoRA",
+  "category": "Fine-tuning & alignment",
+  "simulation": "4-bit base model plus LoRA adapters fits on one GPU"
+ },
+ {
+  "day": 59,
+  "date": "2027-02-17",
+  "term_id": "peft",
+  "term": "PEFT",
+  "category": "Fine-tuning & alignment",
+  "simulation": "Only 0.1% of weights light up as trainable"
+ },
+ {
+  "day": 60,
+  "date": "2027-02-18",
+  "term_id": "catastrophic-forgetting",
+  "term": "Catastrophic forgetting",
+  "category": "Fine-tuning & alignment",
+  "simulation": "New skill rises, old skill score drops"
+ },
+ {
+  "day": 61,
+  "date": "2027-02-19",
+  "term_id": "rlhf",
+  "term": "RLHF",
+  "category": "Fine-tuning & alignment",
+  "simulation": "Humans rank answers; reward model; policy improves"
+ },
+ {
+  "day": 62,
+  "date": "2027-02-20",
+  "term_id": "reward-model",
+  "term": "Reward model",
+  "category": "Fine-tuning & alignment",
+  "simulation": "Two answers in, a score out for each"
+ },
+ {
+  "day": 63,
+  "date": "2027-02-21",
+  "term_id": "dpo",
+  "term": "DPO",
+  "category": "Fine-tuning & alignment",
+  "simulation": "Preferred vs rejected answer pushes probabilities apart directly"
+ },
+ {
+  "day": 64,
+  "date": "2027-02-22",
+  "term_id": "constitutional-ai",
+  "term": "Constitutional AI",
+  "category": "Fine-tuning & alignment",
+  "simulation": "Model critiques and revises its answer against principles"
+ },
+ {
+  "day": 65,
+  "date": "2027-02-23",
+  "term_id": "knowledge-distillation",
+  "term": "Knowledge distillation",
+  "category": "Fine-tuning & alignment",
+  "simulation": "Big teacher's soft labels train a small student"
+ },
+ {
+  "day": 66,
+  "date": "2027-02-24",
+  "term_id": "inference",
+  "term": "Inference",
+  "category": "Inference & deployment",
+  "simulation": "Prompt in, tokens stream out one by one"
+ },
+ {
+  "day": 67,
+  "date": "2027-02-25",
+  "term_id": "temperature",
+  "term": "Temperature",
+  "category": "Inference & deployment",
+  "simulation": "Slider flattens or sharpens the next-token distribution"
+ },
+ {
+  "day": 68,
+  "date": "2027-02-26",
+  "term_id": "top-p-sampling",
+  "term": "Top-k / top-p sampling",
+  "category": "Inference & deployment",
+  "simulation": "Candidate tokens cut down to the nucleus"
+ },
+ {
+  "day": 69,
+  "date": "2027-02-27",
+  "term_id": "context-window",
+  "term": "Context window",
+  "category": "Inference & deployment",
+  "simulation": "Sliding window; oldest tokens fall off the edge"
+ },
+ {
+  "day": 70,
+  "date": "2027-02-28",
+  "term_id": "kv-cache",
+  "term": "KV cache",
+  "category": "Inference & deployment",
+  "simulation": "Without cache recompute everything; with cache reuse past keys"
+ },
+ {
+  "day": 71,
+  "date": "2027-03-01",
+  "term_id": "quantization",
+  "term": "Quantization",
+  "category": "Inference & deployment",
+  "simulation": "32-bit weights rounded to 4-bit; size shrinks, quality barely moves"
+ },
+ {
+  "day": 72,
+  "date": "2027-03-02",
+  "term_id": "latency-and-throughput",
+  "term": "Latency vs throughput",
+  "category": "Inference & deployment",
+  "simulation": "Time to first token vs tokens per second race"
+ },
+ {
+  "day": 73,
+  "date": "2027-03-03",
+  "term_id": "batching",
+  "term": "Batching",
+  "category": "Inference & deployment",
+  "simulation": "Requests packed together keep the GPU busy"
+ },
+ {
+  "day": 74,
+  "date": "2027-03-04",
+  "term_id": "speculative-decoding",
+  "term": "Speculative decoding",
+  "category": "Inference & deployment",
+  "simulation": "Small model drafts, big model verifies in one pass"
+ },
+ {
+  "day": 75,
+  "date": "2027-03-05",
+  "term_id": "prompt",
+  "term": "Prompt",
+  "category": "Prompting & context",
+  "simulation": "Same question, three prompts, three very different answers"
+ },
+ {
+  "day": 76,
+  "date": "2027-03-06",
+  "term_id": "zero-shot-prompting",
+  "term": "Zero-shot vs few-shot",
+  "category": "Prompting & context",
+  "simulation": "Adding two examples fixes the output format"
+ },
+ {
+  "day": 77,
+  "date": "2027-03-07",
+  "term_id": "chain-of-thought",
+  "term": "Chain-of-thought",
+  "category": "Prompting & context",
+  "simulation": "Maths problem: direct answer wrong, step-by-step right"
+ },
+ {
+  "day": 78,
+  "date": "2027-03-08",
+  "term_id": "system-prompt",
+  "term": "System prompt",
+  "category": "Prompting & context",
+  "simulation": "Hidden instructions set persona and rules above the chat"
+ },
+ {
+  "day": 79,
+  "date": "2027-03-09",
+  "term_id": "structured-output",
+  "term": "Structured output",
+  "category": "Prompting & context",
+  "simulation": "Free text vs valid JSON schema output"
+ },
+ {
+  "day": 80,
+  "date": "2027-03-10",
+  "term_id": "context-engineering",
+  "term": "Context engineering",
+  "category": "Prompting & context",
+  "simulation": "Picking which docs, tools and history fill the window"
+ },
+ {
+  "day": 81,
+  "date": "2027-03-11",
+  "term_id": "prompt-caching",
+  "term": "Prompt caching",
+  "category": "Prompting & context",
+  "simulation": "Repeated prefix reused; cost and latency drop"
+ },
+ {
+  "day": 82,
+  "date": "2027-03-12",
+  "term_id": "hallucination",
+  "term": "Hallucination",
+  "category": "Safety & governance",
+  "simulation": "Confident answer with a made-up citation, flagged"
+ },
+ {
+  "day": 83,
+  "date": "2027-03-13",
+  "term_id": "rag",
+  "term": "Retrieval-augmented generation (RAG)",
+  "category": "Retrieval & RAG",
+  "simulation": "Question → search → top chunks → grounded answer"
+ },
+ {
+  "day": 84,
+  "date": "2027-03-14",
+  "term_id": "chunking",
+  "term": "Chunking",
+  "category": "Retrieval & RAG",
+  "simulation": "Document cut by size vs by section; retrieval quality compared"
+ },
+ {
+  "day": 85,
+  "date": "2027-03-15",
+  "term_id": "vector-database",
+  "term": "Vector database",
+  "category": "Retrieval & RAG",
+  "simulation": "Query point finds nearest neighbours in embedding space"
+ },
+ {
+  "day": 86,
+  "date": "2027-03-16",
+  "term_id": "semantic-search",
+  "term": "Semantic vs keyword search",
+  "category": "Retrieval & RAG",
+  "simulation": "'car' finds 'automobile' only with embeddings"
+ },
+ {
+  "day": 87,
+  "date": "2027-03-17",
+  "term_id": "hybrid-search",
+  "term": "Hybrid search",
+  "category": "Retrieval & RAG",
+  "simulation": "BM25 and vector scores blended"
+ },
+ {
+  "day": 88,
+  "date": "2027-03-18",
+  "term_id": "reranking",
+  "term": "Reranking",
+  "category": "Retrieval & RAG",
+  "simulation": "Top 20 results reordered by a cross-encoder"
+ },
+ {
+  "day": 89,
+  "date": "2027-03-19",
+  "term_id": "grounding",
+  "term": "Grounding and citations",
+  "category": "Retrieval & RAG",
+  "simulation": "Each sentence links back to its source chunk"
+ },
+ {
+  "day": 90,
+  "date": "2027-03-20",
+  "term_id": "evaluation",
+  "term": "Evaluation (evals)",
+  "category": "Evaluation",
+  "simulation": "Test set of prompts scored before every release"
+ },
+ {
+  "day": 91,
+  "date": "2027-03-21",
+  "term_id": "perplexity",
+  "term": "Perplexity",
+  "category": "Evaluation",
+  "simulation": "How surprised the model is by each next word"
+ },
+ {
+  "day": 92,
+  "date": "2027-03-22",
+  "term_id": "benchmark",
+  "term": "Benchmarks (MMLU, SWE-bench)",
+  "category": "Evaluation",
+  "simulation": "Leaderboard bars climbing over model releases"
+ },
+ {
+  "day": 93,
+  "date": "2027-03-23",
+  "term_id": "benchmark-contamination",
+  "term": "Benchmark contamination",
+  "category": "Evaluation",
+  "simulation": "Test questions found in training data; score inflated"
+ },
+ {
+  "day": 94,
+  "date": "2027-03-24",
+  "term_id": "llm-as-judge",
+  "term": "LLM-as-judge",
+  "category": "Evaluation",
+  "simulation": "Model grades two answers with a rubric"
+ },
+ {
+  "day": 95,
+  "date": "2027-03-25",
+  "term_id": "human-evaluation",
+  "term": "Human evaluation",
+  "category": "Evaluation",
+  "simulation": "Side-by-side preference votes and Elo"
+ },
+ {
+  "day": 96,
+  "date": "2027-03-26",
+  "term_id": "ai-agent",
+  "term": "AI agent",
+  "category": "Agentic AI",
+  "simulation": "Loop: think, act, observe, repeat until done"
+ },
+ {
+  "day": 97,
+  "date": "2027-03-27",
+  "term_id": "tool-use",
+  "term": "Tool use / function calling",
+  "category": "Agentic AI",
+  "simulation": "Model emits a JSON call; tool result flows back in"
+ },
+ {
+  "day": 98,
+  "date": "2027-03-28",
+  "term_id": "model-context-protocol",
+  "term": "Model Context Protocol (MCP)",
+  "category": "Agentic AI",
+  "simulation": "One protocol plugs a model into many tools and data sources"
+ },
+ {
+  "day": 99,
+  "date": "2027-03-29",
+  "term_id": "react-pattern",
+  "term": "ReAct",
+  "category": "Agentic AI",
+  "simulation": "Thought / Action / Observation trace builds up"
+ },
+ {
+  "day": 100,
+  "date": "2027-03-30",
+  "term_id": "planning",
+  "term": "Planning",
+  "category": "Agentic AI",
+  "simulation": "Goal decomposed into a task tree, checked off"
+ },
+ {
+  "day": 101,
+  "date": "2027-03-31",
+  "term_id": "agent-memory",
+  "term": "Agent memory",
+  "category": "Agentic AI",
+  "simulation": "Short-term context vs long-term notes saved and recalled"
+ },
+ {
+  "day": 102,
+  "date": "2027-04-01",
+  "term_id": "multi-agent-system",
+  "term": "Multi-agent system",
+  "category": "Agentic AI",
+  "simulation": "Orchestrator hands subtasks to worker agents"
+ },
+ {
+  "day": 103,
+  "date": "2027-04-02",
+  "term_id": "computer-use",
+  "term": "Computer use",
+  "category": "Agentic AI",
+  "simulation": "Agent clicks through a web form from screenshots"
+ },
+ {
+  "day": 104,
+  "date": "2027-04-03",
+  "term_id": "human-in-the-loop",
+  "term": "Human in the loop",
+  "category": "Agentic AI",
+  "simulation": "Agent pauses for approval before an irreversible step"
+ },
+ {
+  "day": 105,
+  "date": "2027-04-04",
+  "term_id": "jailbreak",
+  "term": "Jailbreak",
+  "category": "Safety & governance",
+  "simulation": "Role-play trick vs a model that holds its ground"
+ },
+ {
+  "day": 106,
+  "date": "2027-04-05",
+  "term_id": "prompt-injection",
+  "term": "Prompt injection",
+  "category": "Safety & governance",
+  "simulation": "Hidden text in a web page tries to hijack the agent"
+ },
+ {
+  "day": 107,
+  "date": "2027-04-06",
+  "term_id": "red-teaming",
+  "term": "Red teaming",
+  "category": "Safety & governance",
+  "simulation": "Attack attempts logged, failures patched"
+ },
+ {
+  "day": 108,
+  "date": "2027-04-07",
+  "term_id": "interpretability",
+  "term": "Interpretability",
+  "category": "Safety & governance",
+  "simulation": "Features light up inside the model for a concept"
+ },
+ {
+  "day": 109,
+  "date": "2027-04-08",
+  "term_id": "ai-bias",
+  "term": "Bias and fairness",
+  "category": "Safety & governance",
+  "simulation": "Skewed data leads to skewed predictions across groups"
+ },
+ {
+  "day": 110,
+  "date": "2027-04-09",
+  "term_id": "ai-regulation",
+  "term": "AI regulation (EU AI Act)",
+  "category": "Safety & governance",
+  "simulation": "Risk pyramid: banned, high, limited, minimal"
+ }
+]

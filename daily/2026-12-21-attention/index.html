@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attention: AI glossary simulation</title>
+<style>
+  html,body{margin:0;background:#05070f;height:100%;}
+  body{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;font-family:Inter,system-ui,sans-serif;color:#cbd5e1}
+  canvas{width:min(100vw, calc((100vh - 60px) * 0.8));height:auto;aspect-ratio:4/5;display:block;border-radius:12px}
+  .bar{display:flex;gap:10px;align-items:center}
+  button{font:600 14px Inter,system-ui,sans-serif;background:#1e293b;color:#e2e8f0;border:1px solid #334155;border-radius:8px;padding:8px 14px;cursor:pointer}
+  input[type=range]{width:260px}
+  body.capture{display:block} body.capture .bar{display:none} body.capture canvas{width:1080px;height:1350px;border-radius:0}
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1350"></canvas>
+<div class="bar">
+  <button id="play">Pause</button>
+  <button id="restart">Restart</button>
+  <input id="scrub" type="range" min="0" max="26" step="0.01" value="0">
+</div>
+<script>
+const W = 1080, H = 1350, DURATION = 26;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const F = 'Inter, system-ui, sans-serif', MONO = '"JetBrains Mono", ui-monospace, monospace';
+const C = { bg:'#0b1020', panel:'#111833', text:'#e2e8f0', dim:'#64748b', mute:'#94a3b8',
+  q:'#f59e0b', k:'#38bdf8', hi:'#34d399', alt:'#f472b6' };
+
+const tokens = ['The','animal',"didn't",'cross','the','street','because','it','was','too','tired'];
+const QI = 7; // "it"
+// Illustrative attention weights from "it" to each token (sum to 1)
+const wA = [.03,.52,.03,.05,.02,.12,.04,.06,.03,.03,.07];
+const wB = [.03,.10,.03,.05,.04,.55,.04,.06,.03,.03,.04];
+const score = w => Math.log(w) + 4;   // raw dot-product score that softmaxes back to w
+
+// ---------- helpers ----------
+const clamp = (x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const seg = (t,a,b)=>clamp((t-a)/(b-a));
+const ease = x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const lerp = (a,b,x)=>a+(b-a)*x;
+function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);}
+function text(s,x,y,{size=32,weight=500,color=C.text,align='left',font=F,alpha=1}={}){
+  ctx.globalAlpha=alpha;ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline='middle';
+  ctx.font=`${weight} ${size}px ${font}`;ctx.fillText(s,x,y);ctx.globalAlpha=1;
+}
+function wrap(s,x,y,maxW,lh,opts){
+  ctx.font=`${opts.weight||500} ${opts.size||32}px ${opts.font||F}`;
+  const words=s.split(' ');let line='',yy=y;
+  for(const w of words){const test=line?line+' '+w:w;
+    if(ctx.measureText(test).width>maxW&&line){text(line,x,yy,opts);line=w;yy+=lh;}else line=test;}
+  text(line,x,yy,opts);
+}
+
+// ---------- captions ----------
+const captions = [
+  [0.0, 2.6, ''],
+  [2.6, 5.0, 'Take a sentence. Each word becomes a token.'],
+  [5.0, 7.6, 'Step 1 · “it” sends out a Query: what am I looking for?'],
+  [7.6,10.6, 'Step 2 · The Query is compared with every word’s Key. Higher score = more relevant.'],
+  [10.6,14.0,'Step 3 · Softmax turns scores into attention weights that add up to 100%.'],
+  [14.0,16.0,'“it” now carries 52% of the meaning of “animal”.'],
+  [16.0,17.6,'Now change one word…'],
+  [17.6,21.0,'“wide” describes streets. Attention shifts: now “it” = the street.'],
+];
+
+function drawCaption(t){
+  for(const [a,b,s] of captions){
+    if(t>=a&&t<b){
+      const al=Math.min(seg(t,a,a+.3),1-seg(t,b-.3,b));
+      wrap(s,W/2,1172,940,48,{size:36,weight:600,align:'center',alpha:al});
+    }
+  }
+}
+
+// ---------- scene ----------
+function render(t){
+  ctx.clearRect(0,0,W,H);
+  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0b1020');g.addColorStop(1,'#0a0f1f');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+
+  // header
+  const hA=ease(seg(t,0,.8));
+  text('AI GLOSSARY · ONE TERM A DAY',70,78,{size:22,weight:700,color:C.k,alpha:hA});
+  text('Attention',70,150,{size:84,weight:800,alpha:hA,font:'"Inter Display", '+F});
+  ctx.globalAlpha=hA;rr(740,124,270,52,26);ctx.fillStyle='#1e293b';ctx.fill();ctx.globalAlpha=1;
+  text('Model architecture',875,150,{size:22,weight:600,color:C.mute,align:'center',alpha:hA});
+
+  // sentence
+  const swap=ease(seg(t,16.4,17.4));
+  const last = swap<.5?'tired':'wide';
+  ctx.font=`600 38px ${F}`;
+  const words=tokens.map((w,i)=>i===10?last:w);
+  const spaceW=ctx.measureText(' ').width;
+  const lines=[[0,6],[6,11]]; // two lines
+  lines.forEach(([a,b],li)=>{
+    const ws=words.slice(a,b);
+    const tot=ws.reduce((s,w)=>s+ctx.measureText(w).width,0)+spaceW*(ws.length-1);
+    let x=W/2-tot/2;const y=260+li*56;
+    ws.forEach((w,j)=>{const i=a+j;const ww=ctx.measureText(w).width;
+      const ap=ease(seg(t,2.6+i*.18,2.9+i*.18));
+      let col=C.text;
+      if(i===QI&&t>5)col=C.q;
+      if(i===10&&t>16.4)col=C.alt;
+      if(i===10){ // swap pulse
+        const p=1-Math.abs(swap*2-1);ctx.globalAlpha=ap;
+        if(p>0){rr(x-8,y-26,ww+16,52,10);ctx.fillStyle=`rgba(244,114,182,${.25*p})`;ctx.fill();}
+      }
+      text(w,x,y+(1-ap)*14,{size:38,weight:600,color:col,alpha:ap*(i===10?1-0.6*(1-Math.abs(swap*2-1)):1)});
+      x+=ww+spaceW;});
+  });
+
+  // viz panel
+  const pA=ease(seg(t,4.8,5.6));
+  ctx.globalAlpha=pA;rr(50,370,980,730,28);ctx.fillStyle=C.panel;ctx.fill();ctx.globalAlpha=1;
+
+  const qx=200,qy=735;
+  const listX=470,top=420,rowH=61;
+  const weightsMix = (i)=>lerp(wA[i],wB[i],ease(seg(t,17.6,19.4)));
+
+  // phases
+  const showScore=seg(t,7.6,9.8);     // scanning
+  const showW=ease(seg(t,10.6,12.6)); // weights grow
+  const scoreFade=1-seg(t,10.6,11.4);
+
+  // lines
+  tokens.forEach((_,i)=>{
+    const y=top+i*rowH+rowH/2;
+    const appear=ease(seg(t,5.2+i*.08,5.8+i*.08));
+    const scanned=clamp((showScore*11)-i);
+    const w=weightsMix(i);
+    const thick=lerp(1.5,2+w*34,showW);
+    const alpha=lerp(.18*appear+.25*scanned,.15+w*1.6,showW)*pA;
+    ctx.strokeStyle=(w>.3&&showW>.5)?C.hi:C.k;
+    ctx.globalAlpha=clamp(alpha);ctx.lineWidth=thick;ctx.lineCap='round';
+    ctx.beginPath();ctx.moveTo(qx+60,qy);
+    ctx.bezierCurveTo(qx+160,qy,listX-120,y,listX-14,y);ctx.stroke();ctx.globalAlpha=1;
+  });
+
+  // query node
+  const qA=ease(seg(t,5.4,6.2));
+  if(qA>0){
+    const pulse=1+.06*Math.sin(t*5)*(t<7.6?1:0);
+    ctx.globalAlpha=qA;ctx.beginPath();ctx.arc(qx,qy,62*pulse,0,7);ctx.fillStyle='rgba(245,158,11,.15)';ctx.fill();
+    ctx.beginPath();ctx.arc(qx,qy,52,0,7);ctx.fillStyle='#1f1a0b';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle=C.q;ctx.stroke();ctx.globalAlpha=1;
+    text('it',qx,qy,{size:40,weight:800,color:C.q,align:'center',alpha:qA});
+    text('QUERY',qx,qy+92,{size:20,weight:700,color:C.q,align:'center',alpha:qA});
+    // after: what "it" means
+    const mA=ease(seg(t,14,14.6));
+    if(mA>0){
+      const tgt = t<18.5?'animal':'street';
+      const tA = t<17.6?1:t<18.3?1-seg(t,17.6,18.0):seg(t,18.6,19.2);
+      text('“it” ≈',qx,qy-150,{size:24,weight:600,color:C.mute,align:'center',alpha:mA});
+      text(tgt,qx,qy-112,{size:36,weight:800,color:C.hi,align:'center',alpha:mA*Math.max(tA,0)});
+    }
+  }
+
+  // token rows
+  tokens.forEach((tk,i)=>{
+    const y=top+i*rowH+rowH/2;
+    const appear=ease(seg(t,5.2+i*.08,5.8+i*.08));
+    if(appear<=0)return;
+    const label=i===10?last:tk;
+    const w=weightsMix(i);
+    const isTop=w>.3&&showW>.5;
+    ctx.globalAlpha=appear;rr(listX,y-23,190,46,12);
+    ctx.fillStyle=i===QI?'#2a210b':isTop?'#0d2a22':'#0f1a33';ctx.fill();
+    ctx.lineWidth=2;ctx.strokeStyle=i===QI?C.q:isTop?C.hi:'#1e3a5f';ctx.stroke();ctx.globalAlpha=1;
+    text(label,listX+18,y,{size:27,weight:600,color:i===10&&t>16.4?C.alt:C.text,alpha:appear});
+    text('K',listX+170,y,{size:16,weight:700,color:C.k,align:'center',alpha:appear*.8*(1-showW*.6)});
+
+    // raw score
+    const sc=clamp((showScore*11)-i);
+    if(sc>0&&scoreFade>0){
+      text(score(wA[i]).toFixed(1),listX+230,y,{size:26,weight:600,font:MONO,color:C.mute,alpha:sc*scoreFade});
+    }
+    // weight bar
+    if(showW>0){
+      const bx=listX+214,bw=250;
+      ctx.globalAlpha=showW;rr(bx,y-9,bw,18,9);ctx.fillStyle='#1a2442';ctx.fill();
+      rr(bx,y-9,Math.max(6,bw*Math.min(1,w/.6)*showW),18,9);ctx.fillStyle=isTop?C.hi:C.k;ctx.fill();ctx.globalAlpha=1;
+      text(Math.round(w*100)+'%',bx+bw+14,y,{size:24,weight:700,font:MONO,color:isTop?C.hi:C.mute,alpha:showW});
+    }
+  });
+  // column headers
+  const hdrA=pA;
+  text('every word’s Key',listX,397,{size:18,weight:700,color:C.dim,alpha:hdrA});
+  if(showScore>0) text(showW>.3?'attention weight':'score  (Q·K)',listX+214,397,{size:18,weight:700,color:C.dim,alpha:hdrA});
+  text('illustrative weights',1010,1120,{size:15,weight:500,color:C.dim,align:'right',alpha:pA*.8});
+
+  drawCaption(t);
+
+  // hook (intro)
+  const hk=ease(seg(t,.3,1))*(1-ease(seg(t,4.2,4.9)));
+  if(hk>0){
+    text('How does an AI know',W/2,720-(1-hk)*20,{size:64,weight:800,align:'center',alpha:hk});
+    text('what “it” refers to?',W/2,800-(1-hk)*20,{size:64,weight:800,color:C.q,align:'center',alpha:hk});
+  }
+
+  // footer
+  text('Follow for one AI term a day',W/2,1290,{size:24,weight:600,color:C.mute,align:'center',alpha:hA});
+
+  // takeaway card
+  const kA=ease(seg(t,21,21.8));
+  if(kA>0){
+    ctx.fillStyle=`rgba(5,7,15,${.88*kA})`;ctx.fillRect(0,0,W,H);
+    const y0=330+(1-kA)*30;
+    ctx.globalAlpha=kA;rr(80,y0,920,640,32);ctx.fillStyle='#111833';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#1e3a5f';ctx.stroke();ctx.globalAlpha=1;
+    text('THE TAKEAWAY',140,y0+80,{size:22,weight:800,color:C.k,alpha:kA});
+    wrap('Attention lets every word look at every other word and decide what matters for its meaning.',140,y0+160,800,62,{size:46,weight:700,alpha:kA});
+    wrap('Query · Key · Softmax → weighted mix of Values. It is the core of every Transformer: GPT, Claude, Gemini, Llama.',140,y0+400,800,44,{size:30,weight:500,color:C.mute,alpha:kA});
+    text('Next: the series starts from the basics →',140,y0+570,{size:28,weight:700,color:C.q,alpha:kA});
+  }
+}
+window.render=render;
+
+// ---------- playback ----------
+const capture=new URLSearchParams(location.search).has('capture');
+if(capture){document.body.classList.add('capture');render(0);}
+else{
+  let playing=true,t0=performance.now(),tNow=0;
+  const playBtn=document.getElementById('play'),scrub=document.getElementById('scrub');
+  function loop(now){
+    if(playing){tNow=(now-t0)/1000;if(tNow>DURATION+1.5){t0=now;tNow=0;}scrub.value=Math.min(tNow,DURATION);}
+    render(Math.min(tNow,DURATION));requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+  playBtn.addEventListener('click',()=>{playing=!playing;playBtn.textContent=playing?'Pause':'Play';if(playing)t0=performance.now()-tNow*1000;});
+  document.getElementById('restart').addEventListener('click',()=>{t0=performance.now();tNow=0;playing=true;playBtn.textContent='Pause';});
+  scrub.addEventListener('input',()=>{tNow=+scrub.value;t0=performance.now()-tNow*1000;});
+}
+</script>
+</body>
+</html>
