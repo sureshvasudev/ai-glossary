@@ -58,7 +58,7 @@
  {
   "day": 8,
   "date": "2026-12-28",
-  "term_id": "training-and-test-split",
+  "term_id": "training-validation-test-split",
   "term": "Train / test split",
   "category": "ML foundations",
   "simulation": "Dataset shuffles and splits 80/20; test set locked away"
@@ -122,7 +122,7 @@
  {
   "day": 16,
   "date": "2027-01-05",
-  "term_id": "precision-and-recall",
+  "term_id": "precision-recall",
   "term": "Precision and recall",
   "category": "ML foundations",
   "simulation": "Fishing net: catch more fish vs catch fewer boots"
@@ -162,7 +162,7 @@
  {
   "day": 21,
   "date": "2027-01-10",
-  "term_id": "epoch-and-batch",
+  "term_id": "epoch",
   "term": "Epoch, batch, iteration",
   "category": "Deep learning",
   "simulation": "Data deck dealt in mini-batches; counter ticks epochs"
@@ -186,7 +186,7 @@
  {
   "day": 24,
   "date": "2027-01-13",
-  "term_id": "convolutional-neural-network",
+  "term_id": "cnn",
   "term": "CNN",
   "category": "Deep learning",
   "simulation": "Filter slides over an image and lights up edges"
@@ -194,7 +194,7 @@
  {
   "day": 25,
   "date": "2027-01-14",
-  "term_id": "recurrent-neural-network",
+  "term_id": "rnn",
   "term": "RNN",
   "category": "Deep learning",
   "simulation": "Words fed one at a time; memory fades over a long sentence"
