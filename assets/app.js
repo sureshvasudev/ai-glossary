@@ -49,6 +49,7 @@
     const d = state.daily.find((x) => x.date === date);
     if (!d) { main.innerHTML = `<p class="empty">No illustration for that date. <a href="#/daily">See all</a></p>`; return; }
     const t = state.byId.get(d.term_id);
+    const dir = d.path.replace(/[^/]*$/, '');
     const i = state.daily.indexOf(d);
     const newer = state.daily[i - 1], older = state.daily[i + 1];
     document.title = `${d.title || d.term_id} | Daily illustration`;
@@ -60,6 +61,8 @@
         <iframe class="sim-frame" src="${esc(d.path)}" title="${esc(d.title || d.term_id)}" loading="lazy" sandbox="allow-scripts allow-same-origin"></iframe>
         <div class="actions">
           <a class="btn" href="${esc(d.path)}" target="_blank" rel="noopener">⤢ Open full screen</a>
+          <a class="btn" href="${esc(dir)}${esc(d.term_id)}.mp4" download>🎞️ Download video</a>
+          <a class="btn" href="${esc(dir)}carousel.pdf" download>📑 Download carousel PDF</a>
           ${t ? `<a class="btn" href="#/t/${encodeURIComponent(t.id)}">📖 Read the full “${esc(t.term)}” entry</a>` : ''}
         </div>
         <div class="pager">

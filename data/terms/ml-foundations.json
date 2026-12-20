@@ -98,7 +98,7 @@
     "pros": ["Learns strategies beyond human examples", "Handles long-horizon decisions"],
     "cons": ["Sample-hungry and unstable to train", "Reward hacking: the agent exploits flaws in the reward", "Real-world exploration can be risky"],
     "example": "AlphaGo Zero played millions of games against itself, rewarded only for winning, and discovered Go strategies no human had used.",
-    "related": ["rlhf", "reward-model", "policy", "reward-hacking", "grpo"],
+    "related": ["rlhf", "reward-model", "reward-hacking", "grpo"],
     "tags": ["learning-paradigm"]
   },
   {

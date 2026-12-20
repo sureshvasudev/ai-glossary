@@ -206,7 +206,7 @@
   {
     "id": "ppo",
     "term": "PPO",
-    "aka": ["Proximal Policy Optimization", "policy"],
+    "aka": ["Proximal Policy Optimization"],
     "level": "advanced",
     "one_liner": "The reinforcement learning algorithm classically used in RLHF, which takes careful, limited update steps.",
     "what": "PPO is a policy-gradient RL algorithm that improves a policy (the model) while clipping updates so it doesn't change too much in one step. A 'policy' is the strategy mapping situations to actions; for LLMs, the model itself.",
