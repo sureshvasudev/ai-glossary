@@ -6,5 +6,61 @@
   "caption": "How does an AI know what “it” refers to? Watch attention shift when one word changes.",
   "path": "daily/2026-12-21-attention/index.html",
   "thumb": "daily/2026-12-21-attention/thumb.png"
+ },
+ {
+  "date": "2026-12-22",
+  "term_id": "artificial-intelligence",
+  "title": "Artificial intelligence",
+  "caption": "AI, machine learning, deep learning, generative AI: four nested circles, one simple picture.",
+  "path": "daily/2026-12-22-artificial-intelligence/index.html",
+  "thumb": "daily/2026-12-22-artificial-intelligence/thumb.png"
+ },
+ {
+  "date": "2026-12-23",
+  "term_id": "machine-learning",
+  "title": "Machine learning",
+  "caption": "Classic code: rules in, answers out. Machine learning: answers in, rules out. Watch a spam filter learn its rule.",
+  "path": "daily/2026-12-23-machine-learning/index.html",
+  "thumb": "daily/2026-12-23-machine-learning/thumb.png"
+ },
+ {
+  "date": "2026-12-24",
+  "term_id": "supervised-learning",
+  "title": "Supervised learning",
+  "caption": "Show a model houses with their prices, and it learns to price a house it has never seen.",
+  "path": "daily/2026-12-24-supervised-learning/index.html",
+  "thumb": "daily/2026-12-24-supervised-learning/thumb.png"
+ },
+ {
+  "date": "2026-12-25",
+  "term_id": "unsupervised-learning",
+  "title": "Unsupervised learning",
+  "caption": "No labels, no answer key. Watch k-means discover three customer groups on its own.",
+  "path": "daily/2026-12-25-unsupervised-learning/index.html",
+  "thumb": "daily/2026-12-25-unsupervised-learning/thumb.png"
+ },
+ {
+  "date": "2026-12-26",
+  "term_id": "reinforcement-learning",
+  "title": "Reinforcement learning",
+  "caption": "No labels, just rewards. Watch an agent fall in pits, find the goal, and learn the best path by itself.",
+  "path": "daily/2026-12-26-reinforcement-learning/index.html",
+  "thumb": "daily/2026-12-26-reinforcement-learning/thumb.png"
+ },
+ {
+  "date": "2026-12-27",
+  "term_id": "feature",
+  "title": "Feature",
+  "caption": "A model can't see a house, only numbers. Features are those numbers, and some matter far more than others.",
+  "path": "daily/2026-12-27-feature/index.html",
+  "thumb": "daily/2026-12-27-feature/thumb.png"
+ },
+ {
+  "date": "2026-12-28",
+  "term_id": "training-validation-test-split",
+  "title": "Train / validation / test split",
+  "caption": "Homework, practice exams, the real exam. Why every model needs data it never learns from.",
+  "path": "daily/2026-12-28-training-validation-test-split/index.html",
+  "thumb": "daily/2026-12-28-training-validation-test-split/thumb.png"
  }
 ]

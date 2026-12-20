@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reinforcement learning: AI glossary simulation</title>
+<style>
+html,body{margin:0;background:#05070f;height:100%}
+body{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;font-family:Inter,system-ui,sans-serif;color:#cbd5e1}
+canvas{width:min(100vw,calc((100vh - 60px)*.8));height:auto;aspect-ratio:4/5;display:block;border-radius:12px}
+.bar{display:flex;gap:10px;align-items:center}
+button{font:600 14px Inter,system-ui,sans-serif;background:#1e293b;color:#e2e8f0;border:1px solid #334155;border-radius:8px;padding:8px 14px;cursor:pointer}
+input[type=range]{width:260px}
+body.capture{display:block}body.capture .bar{display:none}body.capture canvas{width:1080px;height:1350px;border-radius:0}
+</style></head><body>
+<canvas id="c" width="1080" height="1350"></canvas>
+<div class="bar"><button id="play">Pause</button><button id="restart">Restart</button><input id="scrub" type="range" min="0" max="26" step="0.01" value="0"></div>
+<script>
+const W=1080,H=1350;
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+const F='Inter, system-ui, sans-serif', MONO='"JetBrains Mono", ui-monospace, monospace', FD='"Inter Display", Inter, system-ui, sans-serif';
+const C={bg:'#0b1020',panel:'#111833',text:'#e2e8f0',dim:'#64748b',mute:'#94a3b8',line:'#1e3a5f',
+  q:'#f59e0b',k:'#38bdf8',hi:'#34d399',alt:'#f472b6',vi:'#a78bfa',red:'#f87171'};
+const P={x:50,y:370,w:980,h:730};
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const lerp=(a,b,x)=>a+(b-a)*x;
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}}
+function gauss(r){return Math.sqrt(-2*Math.log(r()+1e-9))*Math.cos(2*Math.PI*r());}
+function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);}
+function text(s,x,y,{size=32,weight=500,color=C.text,align='left',font=F,alpha=1}={}){
+  if(alpha<=0)return;ctx.globalAlpha=clamp(alpha);ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline='middle';
+  ctx.font=`${weight} ${size}px ${font}`;ctx.fillText(s,x,y);ctx.globalAlpha=1;}
+function tw(s,size=32,weight=500,font=F){ctx.font=`${weight} ${size}px ${font}`;return ctx.measureText(s).width;}
+function wrap(s,x,y,maxW,lh,opts){
+  ctx.font=`${opts.weight||500} ${opts.size||32}px ${opts.font||F}`;
+  const words=s.split(' ');let line='',lines=[];
+  for(const w of words){const test=line?line+' '+w:w;if(ctx.measureText(test).width>maxW&&line){lines.push(line);line=w;}else line=test;}
+  lines.push(line);const y0=opts.vcenter?y-(lines.length-1)*lh/2:y;
+  lines.forEach((l,i)=>text(l,x,y0+i*lh,opts));}
+function chip(s,cx,cy,{size=22,color=C.text,fill='#0f1a33',stroke=C.line,alpha=1,pad=18}={}){
+  const w=tw(s,size,600)+pad*2,h=size*1.9;ctx.globalAlpha=clamp(alpha);rr(cx-w/2,cy-h/2,w,h,h/2);ctx.fillStyle=fill;ctx.fill();
+  ctx.lineWidth=2;ctx.strokeStyle=stroke;ctx.stroke();ctx.globalAlpha=1;text(s,cx,cy,{size,weight:600,color,align:'center',alpha});return w;}
+function arrow(x1,y1,x2,y2,{color=C.mute,width=3,alpha=1,head=12}={}){
+  ctx.globalAlpha=clamp(alpha);ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=width;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();const a=Math.atan2(y2-y1,x2-x1);
+  ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-head*Math.cos(a-.45),y2-head*Math.sin(a-.45));ctx.lineTo(x2-head*Math.cos(a+.45),y2-head*Math.sin(a+.45));ctx.fill();ctx.globalAlpha=1;}
+function dot(x,y,r,color,alpha=1){ctx.globalAlpha=clamp(alpha);ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=color;ctx.fill();ctx.globalAlpha=1;}
+function axes(x0,y0,x1,y1,xl,yl,alpha){ctx.globalAlpha=clamp(alpha);ctx.strokeStyle='#334155';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x0,y1);ctx.lineTo(x0,y0);ctx.lineTo(x1,y0);ctx.stroke();ctx.globalAlpha=1;
+  text(xl,x1,y0+30,{size:20,weight:600,color:C.dim,align:'right',alpha});
+  ctx.save();ctx.translate(x0-26,y1);ctx.rotate(-Math.PI/2);text(yl,0,0,{size:20,weight:600,color:C.dim,align:'right',alpha});ctx.restore();}
+
+function render(t){
+  const S=SIM,D=S.duration,PIN=S.panelIn??4.6;
+  ctx.clearRect(0,0,W,H);
+  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0b1020');g.addColorStop(1,'#0a0f1f');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  const hA=ease(seg(t,0,.8));
+  text('AI GLOSSARY · ONE TERM A DAY',70,78,{size:22,weight:700,color:C.k,alpha:hA});
+  const cw=tw(S.category,22,600)+52;
+  let ts=84;while(tw(S.term,ts,800,FD)>W-140-cw-30&&ts>40)ts-=2;
+  text(S.term,70,150,{size:ts,weight:800,font:FD,alpha:hA});
+  ctx.globalAlpha=hA;rr(W-70-cw,124,cw,52,26);ctx.fillStyle='#1e293b';ctx.fill();ctx.globalAlpha=1;
+  text(S.category,W-70-cw/2,150,{size:22,weight:600,color:C.mute,align:'center',alpha:hA});
+  const pA=ease(seg(t,PIN,PIN+.8));
+  ctx.globalAlpha=pA;rr(P.x,P.y,P.w,P.h,28);ctx.fillStyle=C.panel;ctx.fill();ctx.globalAlpha=1;
+  ctx.save();S.draw(t,pA);ctx.restore();ctx.globalAlpha=1;
+  const hk=ease(seg(t,.3,1))*(1-ease(seg(t,PIN-.4,PIN+.3)));
+  if(hk>0){text(S.hook[0],W/2,700-(1-hk)*20,{size:62,weight:800,align:'center',alpha:hk});
+    text(S.hook[1],W/2,780-(1-hk)*20,{size:62,weight:800,color:C.q,align:'center',alpha:hk});}
+  for(const [a,b,s] of S.captions){if(t>=a&&t<b){const al=Math.min(seg(t,a,a+.3),1-seg(t,b-.3,b));
+    wrap(s,W/2,1180,960,46,{size:34,weight:600,align:'center',alpha:al,vcenter:true});}}
+  text(S.footer||'Follow for one AI term a day',W/2,1290,{size:24,weight:600,color:C.mute,align:'center',alpha:hA});
+  const kA=ease(seg(t,D-5,D-4.2));
+  if(kA>0){ctx.fillStyle=`rgba(5,7,15,${.9*kA})`;ctx.fillRect(0,0,W,H);const y0=330+(1-kA)*30;
+    ctx.globalAlpha=kA;rr(80,y0,920,640,32);ctx.fillStyle='#111833';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=C.line;ctx.stroke();ctx.globalAlpha=1;
+    text('THE TAKEAWAY',140,y0+80,{size:22,weight:800,color:C.k,alpha:kA});
+    wrap(S.takeaway[0],140,y0+160,800,62,{size:46,weight:700,alpha:kA});
+    wrap(S.takeaway[1],140,y0+420,800,44,{size:30,weight:500,color:C.mute,alpha:kA});
+    text('Next → '+S.next,140,y0+570,{size:28,weight:700,color:C.q,alpha:kA});}
+}
+window.render=render;
+function boot(){
+const capture=new URLSearchParams(location.search).has('capture');
+const scrub=document.getElementById('scrub');scrub.max=SIM.duration;
+if(capture){document.body.classList.add('capture');render(0);}
+else{let playing=true,t0=performance.now(),tNow=0;const playBtn=document.getElementById('play');
+  function loop(now){if(playing){tNow=(now-t0)/1000;if(tNow>SIM.duration+1.5){t0=now;tNow=0;}scrub.value=Math.min(tNow,SIM.duration);}
+    render(Math.min(tNow,SIM.duration));requestAnimationFrame(loop);}
+  requestAnimationFrame(loop);
+  playBtn.addEventListener('click',()=>{playing=!playing;playBtn.textContent=playing?'Pause':'Play';if(playing)t0=performance.now()-tNow*1000;});
+  document.getElementById('restart').addEventListener('click',()=>{t0=performance.now();tNow=0;playing=true;playBtn.textContent='Pause';});
+  scrub.addEventListener('input',()=>{tNow=+scrub.value;t0=performance.now()-tNow*1000;});}
+
+}
+window.addEventListener('DOMContentLoaded',boot);
+
+const RL=(()=>{const cols=7,rows=5,goal=[6,0],pits=[[2,3],[3,1],[4,3],[5,1]],isPit=(x,y)=>pits.some(p=>p[0]===x&&p[1]===y);
+  let V=Array.from({length:rows},()=>Array(cols).fill(0));
+  for(let k=0;k<60;k++){const N=V.map(r=>r.slice());for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){if((x===goal[0]&&y===goal[1])||isPit(x,y))continue;
+    let best=-1e9;[[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy])=>{const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=cols||ny>=rows)return;
+      const r=(nx===goal[0]&&ny===goal[1])?20:isPit(nx,ny)?-10:-1;const v=r+((nx===goal[0]&&ny===goal[1])||isPit(nx,ny)?0:.95*V[ny][nx]);if(v>best)best=v;});N[y][x]=best;}V=N;}
+  const ep1=[[0,4],[0,3],[1,3],[1,2],[2,2],[2,3]];
+  const ep2=[[0,4],[1,4],[1,3],[0,3],[0,2],[1,2],[1,1],[2,1],[2,0],[3,0],[4,0],[5,0],[6,0]];
+  const ep3=[[0,4],[1,4],[2,4],[3,4],[3,3],[3,2],[4,2],[5,2],[6,2],[6,1],[6,0]];
+  return {cols,rows,goal,pits,isPit,V,eps:[[ep1,5.2,.3,-15],[ep2,8.8,.24,8],[ep3,15.8,.26,10]]};})();
+const SIM={term:'Reinforcement learning',category:'ML foundations',duration:26,
+hook:['Nobody shows it the way.','So how does it learn?'],
+captions:[
+ [4.6,8.6,'An agent starts knowing nothing. It tries random moves… and falls in a pit. Reward: −15.'],
+ [8.6,12.6,'Next try, it stumbles onto the goal. Reward: +8. Moves that led there get reinforced.'],
+ [12.6,15.6,'After hundreds of tries, it knows how valuable every square is.'],
+ [15.6,21,'Now it heads straight for the goal. Nobody showed it the path. It learned from rewards.'],
+],
+takeaway:['Reinforcement learning = learning by trial and error, guided by rewards.','No labelled answers: just actions, consequences and a score. It powers game-playing AIs, robotics and the RLHF behind chatbots.'],
+next:'Feature',
+draw(t,pA){if(pA<=0)return;
+  const cs=96,x0=540-RL.cols*cs/2,y0=420;
+  const va=ease(seg(t,12.8,13.8));
+  const maxV=20,minV=-10;
+  for(let y=0;y<RL.rows;y++)for(let x=0;x<RL.cols;x++){const X=x0+x*cs,Y=y0+y*cs;
+    const g=x===RL.goal[0]&&y===RL.goal[1],p=RL.isPit(x,y);
+    ctx.globalAlpha=pA;rr(X+4,Y+4,cs-8,cs-8,12);ctx.fillStyle=g?'#0d2a22':p?'#2a0f14':'#0f1a33';ctx.fill();
+    if(va>0&&!g&&!p){const v=clamp((RL.V[y][x]-minV)/(maxV-minV));ctx.globalAlpha=va*(.15+.55*v);ctx.fillStyle=C.hi;rr(X+4,Y+4,cs-8,cs-8,12);ctx.fill();}
+    ctx.globalAlpha=1;
+    if(g)text('🏁',X+cs/2,Y+cs/2-8,{size:36,align:'center',alpha:pA}),text('+20',X+cs/2,Y+cs-20,{size:17,weight:700,font:MONO,color:C.hi,align:'center',alpha:pA});
+    if(p)text('🕳️',X+cs/2,Y+cs/2-8,{size:34,align:'center',alpha:pA}),text('−10',X+cs/2,Y+cs-20,{size:17,weight:700,font:MONO,color:C.red,align:'center',alpha:pA});
+    if(va>0&&!g&&!p)text(RL.V[y][x].toFixed(0),X+cs/2,Y+cs/2,{size:20,weight:700,font:MONO,color:'#e2e8f0',align:'center',alpha:va*.9*(1-seg(t,15.4,16))});}
+  text('each step −1',x0,y0+RL.rows*cs+34,{size:20,weight:600,color:C.dim,alpha:pA});
+  // episodes
+  let cur=null;RL.eps.forEach(e=>{if(t>=e[1]-.3)cur=e;});
+  if(!cur){if(t>4.8)text('🤖',x0+cs/2,y0+4*cs+cs/2,{size:44,align:'center',alpha:pA});return;}
+  const [path,st,dt,rew]=cur;const idx=Math.max(0,(t-st)/dt);const i=Math.min(Math.floor(idx),path.length-1),f=i<path.length-1?ease(idx-i):0;
+  const a=path[i],b=path[Math.min(i+1,path.length-1)];const ax=x0+(lerp(a[0],b[0],f)+.5)*cs,ay=y0+(lerp(a[1],b[1],f)+.5)*cs;
+  ctx.globalAlpha=.6;ctx.strokeStyle=C.q;ctx.lineWidth=4;ctx.setLineDash([6,8]);ctx.beginPath();
+  for(let j=0;j<=i;j++){const px=x0+(path[j][0]+.5)*cs,py=y0+(path[j][1]+.5)*cs;j?ctx.lineTo(px,py):ctx.moveTo(px,py);}ctx.lineTo(ax,ay);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;
+  const done=idx>=path.length-1;
+  if(!(done&&rew<0&&t>st+(path.length-1)*dt+.4))text('🤖',ax,ay,{size:44,align:'center'});
+  const epN=cur===RL.eps[2]?'Episode 500':cur===RL.eps[1]?(t>12.6?'Hundreds of episodes later':'Episode 2'):'Episode 1';
+  const steps=Math.min(i,path.length-1);const score=done?rew:-steps;
+  text(epN,x0+RL.cols*cs,y0-28+0,{size:22,weight:700,color:C.mute,align:'right'});
+  text('reward '+(score>0?'+':'')+score,x0+RL.cols*cs,y0+RL.rows*cs+34,{size:24,weight:800,font:MONO,color:done?(rew>0?C.hi:C.red):C.mute,align:'right'});
+}};
+
+</script></body></html>
